@@ -1,0 +1,578 @@
+{
+  "info": {
+    "name": "GroupGrow MVP API",
+    "description": "Complete API collection for GroupGrow Telegram Mini-App",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwt_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "jwt_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Telegram Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 123456789,\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\",\n  \"username\": \"johndoe\",\n  \"auth_date\": 1640995200,\n  \"hash\": \"your_telegram_hash_here\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/telegram",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "telegram"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User Management",
+      "item": [
+        {
+          "name": "Get Current User Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/me",
+              "host": ["{{base_url}}"],
+              "path": ["users", "me"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update User Type",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_type\": \"advertiser\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/me/type",
+              "host": ["{{base_url}}"],
+              "path": ["users", "me", "type"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Coin Packages",
+      "item": [
+        {
+          "name": "Get Coin Packages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/coin-packages",
+              "host": ["{{base_url}}"],
+              "path": ["coin-packages"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Create Stripe Payment Intent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"coin_package_id\": 1,\n  \"payment_provider\": \"stripe\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/payments/stripe/create-payment-intent",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "stripe", "create-payment-intent"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create PayPal Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"coin_package_id\": 2,\n  \"payment_provider\": \"paypal\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/payments/paypal/create-order",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "paypal", "create-order"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Coinbase Charge",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"coin_package_id\": 3,\n  \"payment_provider\": \"coinbase\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/payments/coinbase/create-charge",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "coinbase", "create-charge"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Campaigns",
+      "item": [
+        {
+          "name": "Create Campaign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Join Our Tech Community\",\n  \"description\": \"A vibrant community for tech enthusiasts\",\n  \"telegram_group_id\": -1001234567890,\n  \"telegram_group_username\": \"techcommunity\",\n  \"reward_per_join\": 50,\n  \"minimum_stay_days\": 7,\n  \"total_budget\": 5000,\n  \"max_participants\": 100\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/campaigns",
+              "host": ["{{base_url}}"],
+              "path": ["campaigns"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Campaigns",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/campaigns",
+              "host": ["{{base_url}}"],
+              "path": ["campaigns"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Campaign by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/campaigns/1",
+              "host": ["{{base_url}}"],
+              "path": ["campaigns", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Campaign",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Campaign Title\",\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/campaigns/1",
+              "host": ["{{base_url}}"],
+              "path": ["campaigns", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tasks (Earner)",
+      "item": [
+        {
+          "name": "Get Available Tasks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks/available",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "available"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Join Campaign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"campaign_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks/join",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "join"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get My Tasks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks/my",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "my"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Withdrawals",
+      "item": [
+        {
+          "name": "Get Withdrawal Rates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/withdrawals/rates",
+              "host": ["{{base_url}}"],
+              "path": ["withdrawals", "rates"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create PayPal Withdrawal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount_coins\": 2000,\n  \"withdrawal_method\": \"paypal\",\n  \"withdrawal_details\": {\n    \"email\": \"user@example.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/withdrawals",
+              "host": ["{{base_url}}"],
+              "path": ["withdrawals"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Bank Transfer Withdrawal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount_coins\": 5000,\n  \"withdrawal_method\": \"bank_transfer\",\n  \"withdrawal_details\": {\n    \"account_number\": \"1234567890\",\n    \"routing_number\": \"021000021\",\n    \"account_holder_name\": \"John Doe\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/withdrawals",
+              "host": ["{{base_url}}"],
+              "path": ["withdrawals"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Withdrawals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/withdrawals?page=1&per_page=10",
+              "host": ["{{base_url}}"],
+              "path": ["withdrawals"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Withdrawal",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/withdrawals/1/cancel",
+              "host": ["{{base_url}}"],
+              "path": ["withdrawals", "1", "cancel"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "Get Transaction History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/transactions?page=1&per_page=20",
+              "host": ["{{base_url}}"],
+              "path": ["transactions"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/users?page=1&per_page=20",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "users"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ban User",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ban\": true,\n  \"reason\": \"Fraudulent activity detected\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/users/2/ban",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "users", "2", "ban"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Campaigns",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/campaigns",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "campaigns"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Fraud Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/fraud-logs?severity=high",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "fraud-logs"],
+              "query": [
+                {
+                  "key": "severity",
+                  "value": "high"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Adjust User Balance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 500,\n  \"reason\": \"Compensation for system error\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/users/2/adjust-balance",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "users", "2", "adjust-balance"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Platform Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/stats",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "stats"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
+
